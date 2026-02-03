@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bildungswege Baden-Württemberg - Option 2</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { 
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #333; 
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.header {
+  text-align: center;
+  color: white;
+  padding: 40px 20px;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.header p {
+  font-size: 1.1rem;
+  opacity: 0.95;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  overflow: hidden;
+}
+
+.tool-section {
+  padding: 40px;
+}
+
+.input-group {
+  margin-bottom: 30px;
+}
+
+.input-group label {
+  display: block;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #667eea;
+  margin-bottom: 10px;
+}
+
+.input-group select {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  font-size: 1rem;
+  background: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.input-group select:hover {
+  border-color: #667eea;
+}
+
+.input-group select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.button-group {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+button {
+  flex: 1;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+  background: #f0f0f0;
+  color: #666;
+}
+
+.btn-secondary:hover {
+  background: #e0e0e0;
+}
+
+#result {
+  margin-top: 30px;
+}
+
+.result-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px;
+  border-radius: 12px 12px 0 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.result-content {
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 0 0 12px 12px;
+}
+
+.path-item {
+  background: white;
+  margin-bottom: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  border-left: 5px solid #667eea;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+.path-item:hover {
+  transform: translateX(5px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.path-title {
+  font-weight: 600;
+  color: #667eea;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+
+.path-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.step {
+  background: #e8eaf6;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  color: #5e35b1;
+}
+
+.arrow {
+  color: #667eea;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.info-box {
+  background: #fff3cd;
+  border-left: 4px solid #ffc107;
+  padding: 15px;
+  margin-top: 20px;
+  border-radius: 8px;
+}
+
+.info-box p {
+  color: #856404;
+  line-height: 1.6;
+}
+
+.no-results {
+  text-align: center;
+  padding: 40px;
+  color: #999;
+}
+
+.no-results-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+}
+
+.special-note {
+  background: #e3f2fd;
+  border-left: 4px solid #2196f3;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: #1565c0;
+}
+
+.requirements-box {
+  background: #fff8e1;
+  border-left: 4px solid #ff9800;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: #e65100;
+}
+
+.funding-box {
+  background: #e8f5e9;
+  border-left: 4px solid #4caf50;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: #2e7d32;
+}
+
+.duration-badge {
+  display: inline-block;
+  background: #4caf50;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  margin-left: 10px;
+}
+
+.bw-special {
+  display: inline-block;
+  background: #ff9800;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  margin-left: 10px;
+}
+
+@media (max-width: 768px) {
+  .header h1 { font-size: 1.8rem; }
+  .tool-section { padding: 20px; }
+  .button-group { flex-direction: column; }
+  .path-steps { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🎓 Bildungswege Baden-Württemberg</h1>
+  <p>Finde deinen individuellen Bildungsweg mit konkreten Voraussetzungen und Fördermöglichkeiten.</p>
+</div>
+
+<div class="container">
+  <div class="tool-section">
+    
+    <div class="input-group">
+      <label for="start">📍 Wo stehst du aktuell?</label>
+      <select id="start">
+        <option value="">— Bitte auswählen —</option>
+        <option value="ohne">Ohne Abschluss</option>
+        <option value="sbbz">SBBZ (Sonderpädagogisches Bildungszentrum)</option>
+        <option value="vabo">VABO (mit Deutschförderung)</option>
+        <option value="avdual">AVdual (Ausbildungsvorbereitung dual)</option>
+        <option value="vab">VAB (Vorqualifizierungsjahr)</option>
+        <option value="bej">BEJ (Berufseinstiegsjahr)</option>
+        <option value="haupt">Hauptschulabschluss</option>
+        <option value="haupt_berufsabschluss">Hauptschulabschluss + Berufsabschluss</option>
+        <option value="mittlere">Mittlere Reife</option>
+        <option value="fachhoch">Fachhochschulreife</option>
+        <option value="abitur">Abitur</option>
+        <option value="meister">Meister / Techniker / Fachwirt</option>
+      </select>
+    </div>
+
+    <div class="input-group">
+      <label for="ziel">🎯 Welches Ziel möchtest du erreichen?</label>
+      <select id="ziel">
+        <option value="">— Bitte auswählen —</option>
+        <option value="haupt">Hauptschulabschluss</option>
+        <option value="mittlere">Mittlere Reife</option>
+        <option value="berufsabschluss">Berufsabschluss</option>
+        <option value="fachhoch">Fachhochschulreife</option>
+        <option value="abitur">Abitur</option>
+        <option value="meister">Meister / Techniker / Fachwirt</option>
+        <option value="studium">Studium</option>
+      </select>
+    </div>
+
+    <div class="button-group">
+      <button class="btn-primary" onclick="showPaths()">🔍 Wege anzeigen</button>
+      <button class="btn-secondary" onclick="reset()">🔄 Zurücksetzen</button>
+    </div>
+
+    <div id="result"></div>
+
+  </div>
+</div>
+
+<script>
+const paths = {
+  "ohne": {
+    "haupt": [
+      {
+        title: "Weg über AVdual",
+        steps: ["AVdual", "Zentrale Abschlussprüfung", "Hauptschulabschluss"],
+        note: "Im AVdual wirst du individuell begleitet und bereitest dich durch Praktika auf eine Ausbildung vor.",
+        duration: "1 Jahr",
+        requirements: null
+      }
+    ],
+    "mittlere": [
+      {
+        title: "Weg über AVdual und 2BFS",
+        steps: ["AVdual", "Hauptschulabschluss", "2-jährige Berufsfachschule", "Mittlere Reife"],
+        duration: "3 Jahre",
+        requirements: "Für 2BFS: Notenschnitt mind. 3,0 in Deutsch/Mathe/Englisch, keine Note schlechter als 4,0"
+      }
+    ],
+    "berufsabschluss": [
+      {
+        title: "Weg zur Ausbildung",
+        steps: ["AVdual", "Duale Ausbildung", "Berufsabschluss"],
+        note: "AVdual bereitet optimal auf eine Ausbildung vor durch intensive Praktika.",
+        duration: "3-4 Jahre"
+      }
+    ],
+    "fachhoch": [
+      {
+        title: "Weg über Berufskolleg",
+        steps: ["AVdual", "Hauptschulabschluss", "Mittlere Reife", "Berufskolleg", "Fachhochschulreife"],
+        duration: "4-5 Jahre",
+        requirements: "Mittlere Reife erforderlich für Berufskolleg"
+      }
+    ],
+    "abitur": [
+      {
+        title: "Weg über Berufliches Gymnasium",
+        steps: ["AVdual", "Hauptschulabschluss", "Mittlere Reife", "Berufliches Gymnasium", "Abitur"],
+        duration: "6 Jahre",
+        requirements: "Für Berufliches Gymnasium: Notenschnitt mind. 3,0 in D/M/E"
+      }
+    ]
+  },
+  
+  "haupt": {
+    "mittlere": [
+      {
+        title: "9+3 Modell",
+        steps: ["Hauptschulabschluss", "3-jährige Berufsausbildung (mit guten Leistungen)", "Mittlere Reife"],
+        note: "Besonderheit Baden-Württemberg: Automatischer Erwerb der Mittleren Reife bei erfolgreicher Ausbildung und Berufsschulabschluss mit Notenschnitt 3,0.",
+        duration: "3 Jahre",
+        bw_special: true
+      },
+      {
+        title: "Weg über 2-jährige Berufsfachschule",
+        steps: ["Hauptschulabschluss", "2-jährige Berufsfachschule", "Mittlere Reife (Fachschulreife)"],
+        note: "Die Berufsfachschule vermittelt gleichzeitig berufliche Grundbildung.",
+        duration: "2 Jahre",
+        requirements: "Notenschnitt mind. 3,0 in Deutsch/Mathe/Englisch, keine Note schlechter als 4,0"
+      },
+      {
+        title: "Weg über Duale Ausbildung",
+        steps: ["Hauptschulabschluss", "Duale Ausbildung", "Mittlere Reife (Zusatzqualifikation)"],
+        note: "Bei guten Leistungen während der Ausbildung kann die Mittlere Reife zusätzlich erworben werden.",
+        duration: "3 Jahre"
+      }
+    ],
+    "berufsabschluss": [
+      {
+        title: "Direkter Weg zur Ausbildung",
+        steps: ["Hauptschulabschluss", "Duale Ausbildung", "Berufsabschluss"],
+        note: "Mit Hauptschulabschluss stehen dir viele Ausbildungsberufe offen.",
+        duration: "2-3,5 Jahre"
+      }
+    ],
+    "fachhoch": [
+      {
+        title: "Weg über Berufskolleg",
+        steps: ["Hauptschulabschluss", "Mittlere Reife", "Berufskolleg (1-2 Jahre)", "Fachhochschulreife"],
+        duration: "3-4 Jahre",
+        requirements: "Mittlere Reife mit entsprechenden Noten erforderlich"
+      },
+      {
+        title: "Ausbildungsbegleitend zur FHR",
+        steps: ["Hauptschulabschluss", "Mittlere Reife", "Duale Ausbildung + Zusatzunterricht", "Fachhochschulreife"],
+        note: "Ausbildungsbegleitender Erwerb der Fachhochschulreife an vielen Berufsschulen möglich.",
+        duration: "5-6 Jahre"
+      }
+    ],
+    "abitur": [
+      {
+        title: "Weg über Berufliches Gymnasium",
+        steps: ["Hauptschulabschluss", "Mittlere Reife", "Berufliches Gymnasium (3-jährig)", "Abitur"],
+        duration: "5 Jahre",
+        requirements: "Notenschnitt mind. 3,0 in Deutsch/Mathe/Englisch"
+      }
+    ],
+    "meister": [
+      {
+        title: "Weg über Ausbildung und Aufstiegsfortbildung",
+        steps: ["Hauptschulabschluss", "Duale Ausbildung", "Berufspraxis", "Meister-/Technikerschule", "Meister/Techniker"],
+        note: "Meisterbrief berechtigt auch zum Hochschulstudium.",
+        duration: "7-10 Jahre",
+        funding: "Aufstiegs-BAföG (AFBG) möglich"
+      }
+    ],
+    "studium": [
+      {
+        title: "Klassischer Weg über Abitur",
+        steps: ["Hauptschulabschluss", "Mittlere Reife", "Berufliches Gymnasium", "Abitur", "Studium"],
+        duration: "8+ Jahre"
+      }
+    ]
+  },
+  
+  "haupt_berufsabschluss": {
+    "mittlere": [
+      {
+        title: "Schnellweg über Berufsaufbauschule",
+        steps: ["Hauptschulabschluss + Berufsabschluss", "Berufsaufbauschule (1 Jahr Vollzeit)", "Fachschulreife (Mittlere Reife)"],
+        note: "Voraussetzung: Hauptschulabschluss UND abgeschlossene Berufsausbildung oder vergleichbare Berufserfahrung.",
+        duration: "1 Jahr",
+        bw_special: true
+      },
+      {
+        title: "9+3 Modell (bereits erreicht)",
+        steps: ["Hinweis: Mit Berufsabschluss und Berufsschulabschluss (Schnitt 3,0) hast du ggf. bereits die Mittlere Reife"],
+        note: "Prüfe deinen Berufsschulabschluss - bei Notenschnitt 3,0 ist die Mittlere Reife automatisch erworben!",
+        duration: "bereits erworben",
+        bw_special: true
+      }
+    ],
+    "fachhoch": [
+      {
+        title: "Einjähriges Berufskolleg zur FHR",
+        steps: ["Berufsabschluss + Mittlere Reife", "Einjähriges Berufskolleg", "Fachhochschulreife"],
+        note: "Schneller Weg für beruflich Qualifizierte.",
+        duration: "1 Jahr",
+        requirements: "Mittlerer Bildungsabschluss + abgeschlossene Berufsausbildung"
+      }
+    ],
+    "abitur": [
+      {
+        title: "Weg über Berufsoberschule (BOS)",
+        steps: ["Berufsabschluss + Mittlere Reife", "Berufsoberschule (2 Jahre)", "Abitur"],
+        duration: "2 Jahre",
+        requirements: "Mittlerer Bildungsabschluss + abgeschlossene Berufsausbildung, Notenschnitt mind. 3,0",
+        funding: "BAföG möglich"
+      }
+    ],
+    "meister": [
+      {
+        title: "Weg über Aufstiegsfortbildung",
+        steps: ["Berufsabschluss", "Berufspraxis (1-3 Jahre)", "Meister-/Technikerschule", "Meister/Techniker"],
+        note: "Je nach Fortbildung unterschiedliche Voraussetzungen bei der Berufspraxis.",
+        duration: "3-5 Jahre",
+        funding: "Aufstiegs-BAföG (AFBG) möglich - in Stuttgart: Schulgeld- und materialgeldfrei"
+      }
+    ],
+    "studium": [
+      {
+        title: "Studium für beruflich Qualifizierte",
+        steps: ["Berufsabschluss", "Berufspraxis (3 Jahre)", "Eignungsprüfung", "Studium (fachgebunden)"],
+        note: "Studium ohne Abitur für beruflich Qualifizierte möglich.",
+        duration: "6+ Jahre"
+      }
+    ]
+  },
+  
+  "mittlere": {
+    "fachhoch": [
+      {
+        title: "Weg über Berufskolleg",
+        steps: ["Mittlere Reife", "Berufskolleg (1-2 Jahre)", "Fachhochschulreife"],
+        note: "Je nach Berufskolleg 1 oder 2 Jahre.",
+        duration: "1-2 Jahre"
+      },
+      {
+        title: "Ausbildungsbegleitend zur FHR",
+        steps: ["Mittlere Reife", "Duale Ausbildung + Zusatzunterricht", "Fachhochschulreife"],
+        note: "Ausbildungsbegleitender Erwerb der Fachhochschulreife.",
+        duration: "3 Jahre"
+      }
+    ],
+    "abitur": [
+      {
+        title: "Weg über Gymnasiale Oberstufe",
+        steps: ["Mittlere Reife", "Gymnasiale Oberstufe (Klasse 11-13)", "Abitur"],
+        note: "Voraussetzung: Versetzung in Klasse 11 oder entsprechende Leistungen.",
+        duration: "3 Jahre",
+        requirements: "Entsprechende Noten für Versetzung erforderlich"
+      },
+      {
+        title: "Weg über Berufliches Gymnasium",
+        steps: ["Mittlere Reife", "Berufliches Gymnasium (3-jährig)", "Abitur"],
+        note: "Berufliches Gymnasium verbindet Allgemeinbildung mit beruflicher Orientierung.",
+        duration: "3 Jahre",
+        requirements: "Notenschnitt mind. 3,0 in Deutsch/Mathe/Englisch"
+      }
+    ],
+    "berufsabschluss": [
+      {
+        title: "Direkter Weg zur Ausbildung",
+        steps: ["Mittlere Reife", "Duale Ausbildung", "Berufsabschluss"],
+        note: "Mit Mittlerer Reife stehen dir nahezu alle Ausbildungsberufe offen.",
+        duration: "2-3,5 Jahre"
+      }
+    ],
+    "meister": [
+      {
+        title: "Weg über Ausbildung und Aufstiegsfortbildung",
+        steps: ["Mittlere Reife", "Duale Ausbildung", "Berufspraxis", "Meister-/Technikerschule", "Meister/Techniker"],
+        duration: "6-9 Jahre",
+        funding: "Aufstiegs-BAföG (AFBG) möglich"
+      }
+    ],
+    "studium": [
+      {
+        title: "Klassischer Weg über Abitur",
+        steps: ["Mittlere Reife", "Gymnasiale Oberstufe", "Abitur", "Studium"],
+        duration: "6+ Jahre"
+      },
+      {
+        title: "Weg über Fachhochschulreife",
+        steps: ["Mittlere Reife", "Berufskolleg", "Fachhochschulreife", "Studium (FH/DHBW)"],
+        note: "Fachhochschulreife berechtigt zum Studium an Fachhochschulen und Dualen Hochschulen.",
+        duration: "5+ Jahre"
+      }
+    ]
+  },
+  
+  "fachhoch": {
+    "abitur": [
+      {
+        title: "Weg über Berufsoberschule",
+        steps: ["Fachhochschulreife", "Berufsoberschule (BOS) - 2 Jahre", "Abitur"],
+        note: "Voraussetzung: Abgeschlossene Berufsausbildung.",
+        duration: "2 Jahre",
+        requirements: "Abgeschlossene Berufsausbildung erforderlich",
+        funding: "BAföG möglich"
+      }
+    ],
+    "meister": [
+      {
+        title: "Weg über Ausbildung und Aufstiegsfortbildung",
+        steps: ["Fachhochschulreife", "Duale Ausbildung", "Berufspraxis", "Meister-/Technikerschule", "Meister/Techniker"],
+        duration: "6-8 Jahre",
+        funding: "Aufstiegs-BAföG möglich"
+      }
+    ],
+    "studium": [
+      {
+        title: "Direktes Studium",
+        steps: ["Fachhochschulreife", "Studium (Fachhochschule/DHBW)"],
+        note: "Fachhochschulreife berechtigt zum Studium an Fachhochschulen, Dualen Hochschulen und in BW zu bestimmten Bachelorstudiengängen an Universitäten.",
+        duration: "3-4 Jahre Bachelor",
+        funding: "BAföG möglich"
+      }
+    ]
+  },
+  
+  "abitur": {
+    "meister": [
+      {
+        title: "Weg über Ausbildung und Aufstiegsfortbildung",
+        steps: ["Abitur", "Duale Ausbildung", "Berufspraxis", "Meister-/Technikerschule", "Meister/Techniker"],
+        note: "Auch mit Abitur kann eine Ausbildung und anschließende Aufstiegsfortbildung sinnvoll sein.",
+        duration: "6-8 Jahre",
+        funding: "Aufstiegs-BAföG möglich"
+      }
+    ],
+    "studium": [
+      {
+        title: "Direktes Studium",
+        steps: ["Abitur", "Studium (Universität/Hochschule/DHBW)"],
+        note: "Abitur berechtigt zum Studium aller Studiengänge an allen Hochschulen in Deutschland.",
+        duration: "3-5 Jahre Bachelor, 1-2 Jahre Master",
+        funding: "BAföG möglich"
+      }
+    ]
+  },
+  
+  "meister": {
+    "studium": [
+      {
+        title: "Direktes Studium",
+        steps: ["Meister/Techniker/Fachwirt", "Studium (alle Hochschulen)"],
+        note: "Meister/Techniker/Fachwirt sind der allgemeinen Hochschulreife gleichgestellt und berechtigen zum Studium aller Studiengänge.",
+        duration: "3-5 Jahre Bachelor",
+        funding: "BAföG möglich"
+      }
+    ]
+  }
+};
+
+function showPaths() {
+  const start = document.getElementById("start").value;
+  const ziel = document.getElementById("ziel").value;
+  const resultDiv = document.getElementById("result");
+  
+  resultDiv.innerHTML = "";
+  
+  if (!start || !ziel) {
+    resultDiv.innerHTML = `
+      <div class="no-results">
+        <div class="no-results-icon">⚠️</div>
+        <p><strong>Bitte wähle sowohl einen Startpunkt als auch ein Ziel aus.</strong></p>
+      </div>
+    `;
+    return;
+  }
+  
+  if (start === ziel) {
+    resultDiv.innerHTML = `
+      <div class="no-results">
+        <div class="no-results-icon">✓</div>
+        <p><strong>Du hast dein Ziel bereits erreicht!</strong></p>
+        <p style="margin-top: 10px;">Du befindest dich bereits auf dem gewünschten Bildungsniveau.</p>
+      </div>
+    `;
+    return;
+  }
+  
+  const availablePaths = paths[start]?.[ziel];
+  
+  if (!availablePaths || availablePaths.length === 0) {
+    resultDiv.innerHTML = `
+      <div class="result-header">
+        ⚠️ Keine direkten Wege gefunden
+      </div>
+      <div class="result-content">
+        <div class="no-results">
+          <p><strong>Für diese Kombination gibt es keine vordefinierten Wege im System.</strong></p>
+          <div class="info-box" style="text-align: left; margin-top: 20px;">
+            <p><strong>💡 Empfehlung:</strong> Kontaktiere die Berufsberatung der Agentur für Arbeit oder die Schulsozialarbeit für eine individuelle Beratung.</p>
+          </div>
+        </div>
+      </div>
+    `;
+    return;
+  }
+  
+  let html = `
+    <div class="result-header">
+      ✨ ${availablePaths.length} ${availablePaths.length === 1 ? 'Weg gefunden' : 'Wege gefunden'}
+    </div>
+    <div class="result-content">
+  `;
+  
+  availablePaths.forEach((path, index) => {
+    html += `
+      <div class="path-item">
+        <div class="path-title">
+          Weg ${index + 1}: ${path.title}
+          ${path.duration ? `<span class="duration-badge">⏱️ ${path.duration}</span>` : ''}
+          ${path.bw_special ? `<span class="bw-special">🏆 BW-Spezial</span>` : ''}
+        </div>
+        <div class="path-steps">
+    `;
+    
+    path.steps.forEach((step, stepIndex) => {
+      html += `<span class="step">${step}</span>`;
+      if (stepIndex < path.steps.length - 1) {
+        html += `<span class="arrow">→</span>`;
+      }
+    });
+    
+    html += `</div>`;
+    
+    if (path.requirements) {
+      html += `
+        <div class="requirements-box">
+          <strong>📋 Voraussetzungen:</strong> ${path.requirements}
+        </div>
+      `;
+    }
+    
+    if (path.note) {
+      html += `
+        <div class="special-note">
+          <strong>ℹ️ Hinweis:</strong> ${path.note}
+        </div>
+      `;
+    }
+    
+    if (path.funding) {
+      html += `
+        <div class="funding-box">
+          <strong>💰 Förderung:</strong> ${path.funding}
+        </div>
+      `;
+    }
+    
+    html += `</div>`;
+  });
+  
+  html += `
+      <div class="info-box">
+        <p><strong>💡 Wichtig:</strong> Die angezeigten Wege sind die häufigsten Bildungspfade. Prüfe die Voraussetzungen genau!</p>
+        <p style="margin-top: 10px;"><strong>📞 Beratung nutzen:</strong> Für persönliche Beratung wende dich an die Berufsberatung der Agentur für Arbeit (Tel: 0800 4555500).</p>
+      </div>
+    </div>
+  `;
+  
+  resultDiv.innerHTML = html;
+  resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function reset() {
+  document.getElementById("start").value = "";
+  document.getElementById("ziel").value = "";
+  document.getElementById("result").innerHTML = "";
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  const selects = document.querySelectorAll('select');
+  selects.forEach(select => {
+    select.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        showPaths();
+      }
+    });
+  });
+});
+</script>
+
+</body>
+</html>
